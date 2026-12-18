@@ -76,4 +76,9 @@ export interface MeetingsListResponse {
 
 export const FATHOM_API_BASE = "https://api.fathom.ai/external/v1";
 export const FATHOM_OAUTH_AUTHORIZE = "https://fathom.video/external/v1/oauth2/authorize";
-export const FATHOM_OAUTH_TOKEN = "https://fathom.video/external/v1/oauth2/token";
+// Token exchange and refresh go to the API host, not fathom.video: since Dec 2026
+// fathom.video's Cloudflare firewall returns a 403 block page to any request that
+// comes from a Cloudflare Worker, while api.fathom.ai serves the same endpoint
+// and lets Worker traffic through. The authorize URL above is a browser redirect,
+// so it is unaffected.
+export const FATHOM_OAUTH_TOKEN = "https://api.fathom.ai/external/v1/oauth2/token";
