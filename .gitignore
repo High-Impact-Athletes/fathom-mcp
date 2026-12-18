@@ -25,3 +25,6 @@ dist/
 
 # Logs
 *.log
+
+# Local deploy config with real account/KV ids (repo is a public template)
+wrangler.hia.jsonc
